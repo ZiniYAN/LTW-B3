@@ -154,6 +154,10 @@
     <Content Include="Scripts\bootstrap.min.js" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\BT1.js" />
+    <Content Include="Scripts\BT2.js" />
+    <Content Include="Scripts\BT3.js" />
+    <Content Include="Scripts\BT4.js" />
+    <Content Include="Scripts\BT5.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
@@ -176,6 +180,10 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Home\BT1.cshtml" />
+    <Content Include="Views\Home\BT2.cshtml" />
+    <Content Include="Views\Home\BT3.cshtml" />
+    <Content Include="Views\Home\BT4.cshtml" />
+    <Content Include="Views\Home\BT5.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

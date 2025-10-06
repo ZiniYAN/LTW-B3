@@ -1,0 +1,177 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin giao hàng</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        legend {
+            font-size: 1.5em;
+            font-weight: bold;
+            padding: 0 10px;
+            color: #333;
+        }
+
+        .form-layout {
+            display: flex;
+            gap: 40px; /* Khoảng cách giữa 2 cột */
+        }
+
+        .form-column {
+            flex: 1; /* Chia đều không gian cho 2 cột */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 0.8em;
+            height: 1em;
+            margin-top: 3px;
+        }
+
+        .address-options, .save-button-container {
+            margin-top: 20px;
+        }
+
+        .address-options-buttons {
+            margin-top: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 10px;
+        }
+
+        .btn-office {
+            background-color: #007bff;
+        }
+
+        .btn-home {
+            background-color: #28a745;
+        }
+
+        .btn-save {
+            background-color: #dc3545;
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <form id="deliveryForm">
+            <fieldset>
+                <legend>Thông tin giao hàng</legend>
+
+                <div class="form-layout">
+                    <!-- Cột trái -->
+                    <div class="form-column">
+                        <div class="form-row">
+                            <label for="name">Tên</label>
+                            <input type="text" id="name">
+                            <div id="nameError" class="error-message"></div>
+                        </div>
+                        <div class="form-row">
+                            <label for="phone">Số điện thoại</label>
+                            <input type="text" id="phone">
+                            <div id="phoneError" class="error-message"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải -->
+                    <div class="form-column">
+                        <div class="form-row">
+                            <label for="address">Địa chỉ nhận hàng</label>
+                            <input type="text" id="address">
+                            <div id="addressError" class="error-message"></div>
+                        </div>
+                        <div class="form-row">
+                            <label for="province">Tỉnh / thành phố</label>
+                            <input type="text" id="province">
+                            <div id="provinceError" class="error-message"></div>
+                        </div>
+                        <div class="form-row">
+                            <label for="district">Quận / Huyện</label>
+                            <input type="text" id="district">
+                            <div id="districtError" class="error-message"></div>
+                        </div>
+                        <div class="form-row">
+                            <label for="ward">Phường / Xã</label>
+                            <input type="text" id="ward">
+                            <div id="wardError" class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="address-options">
+                    <label>Lựa chọn tên cho địa chỉ thường dùng</label>
+                    <div class="address-options-buttons">
+                        <button type="button" class="btn-office" id="officeBtn">Văn phòng</button>
+                        <button type="button" class="btn-home" id="homeBtn">Nhà riêng</button>
+                    </div>
+                </div>
+
+                <div class="save-button-container">
+                    <button type="button" class="btn-save" id="saveBtn">Lưu</button>
+                </div>
+
+            </fieldset>
+        </form>
+    </div>
+    <script src="~/Scripts/BT2.js"></script>
+</body>
+</html>

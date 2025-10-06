@@ -1,0 +1,155 @@
+﻿@{ 
+    Layout = null; 
+}
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Tiến Trình</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="number"] {
+            flex-grow: 1;
+            padding: 12px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        button {
+            background-color: #007aff;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+            button:hover {
+                background-color: #0056b3;
+            }
+
+        .progress-bar {
+            background-color: #e9ecef;
+            border-radius: 20px;
+            height: 30px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            box-sizing: border-box;
+            transition: width 0.1s linear, background-color 0.1s linear;
+            width: 0%;
+            background-color: #a8dadc; /* Màu bắt đầu */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <label for="progressInput">Nhập giá trị tiến trình (0-100)</label>
+        <div class="input-group">
+            <input type="number" id="progressInput" min="0" max="100" value="75">
+            <button onclick="startAnimation()">Bắt đầu</button>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+    </div>
+
+    <script>
+        const progressBarFill = document.getElementById('progressBarFill');
+        const progressInput = document.getElementById('progressInput');
+        let animationInterval;
+
+        function startAnimation() {
+            // Dừng animation cũ nếu đang chạy
+            clearInterval(animationInterval);
+
+            let targetPercent = parseInt(progressInput.value);
+            if (isNaN(targetPercent) || targetPercent < 0) targetPercent = 0;
+            if (targetPercent > 100) targetPercent = 100;
+
+            let currentPercent = 0;
+
+            // Màu bắt đầu (nhạt) và kết thúc (đậm) ở dạng RGB
+            const startColor = [168, 218, 220]; // #a8dadc
+            const endColor = [29, 53, 87];     // #1d3557
+
+            animationInterval = setInterval(() => {
+                if (currentPercent >= targetPercent) {
+                    clearInterval(animationInterval);
+                    // Đảm bảo giá trị cuối cùng chính xác
+                    if (targetPercent > 0) {
+                        progressBarFill.textContent = targetPercent + '%';
+                    }
+                    return;
+                }
+
+                currentPercent++;
+
+                // Tính toán màu trung gian
+                const factor = currentPercent / 100;
+                const r = Math.round(startColor[0] + factor * (endColor[0] - startColor[0]));
+                const g = Math.round(startColor[1] + factor * (endColor[1] - startColor[1]));
+                const b = Math.round(startColor[2] + factor * (endColor[2] - startColor[2]));
+
+                // Cập nhật thanh tiến trình
+                progressBarFill.style.width = currentPercent + '%';
+                progressBarFill.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                progressBarFill.textContent = currentPercent + '%';
+
+            }, 20); // Tốc độ animation (ms)
+        }
+    </script>
+
+</body>
+</html>
