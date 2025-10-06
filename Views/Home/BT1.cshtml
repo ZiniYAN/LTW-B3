@@ -1,0 +1,125 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bai 1 JS</title>
+    <style>
+        form {
+            border: 1px solid black;
+            width: 600px;
+            height: auto;
+            text-align: left;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 5px;
+            text-align: center;
+        }
+
+        table {
+            align-items: center;
+            border-collapse: collapse;
+        }
+
+        td {
+            border-top: 1px solid black;
+        }
+
+        #notice_submit {
+            display: none;
+            color: blue;
+        }
+
+        span {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <form>
+        <h1>PHIEU THAM GIA CLB TIN HOC <span style="color:aqua">LUBU</span></h1>
+        <table cellpadding="20" cellspacing="20">
+            <!-- MSSV -->
+            <tr>
+                <td>Mã số sinh viên:</td>
+                <td>
+                    <input type="text" id="mssv" placeholder="Nhập mã SV">
+                </td>
+                <td>
+                    <span id="notice_mssv"></span>
+                </td>
+            </tr>
+            <!-- Họ tên -->
+            <tr>
+                <td>Họ và tên:</td>
+                <td>
+                    <input type="text" id="name" placeholder="Nhập Họ và tên">
+                </td>
+                <td>
+                    <span id="notice_name"></span>
+                </td>
+            </tr>
+
+            <!-- Tuổi -->
+            <tr>
+                <td>Tuổi:</td>
+                <td>
+                    <input type="number" id="age" placeholder="Nhập Tuổi">
+                </td>
+                <td>
+                    <span id="notice_age"></span>
+                </td>
+            </tr>
+            <!-- Ngoại ngữ -->
+            <tr>
+                <td>Ngoại ngữ:</td>
+                <td>
+                    <input type="checkbox" id="language" name="language" value="Anh">
+                    <label for="language">Anh</label>
+                    <input type="checkbox" id="language" name="language" value="Pháp">
+                    <label for="language">Pháp</label>
+                    <input type="checkbox" id="language" name="language" value="Nhật">
+                    <label for="language">Nhật</label>
+                </td>
+                <td>
+                    <span id="notice_language"></span>
+                </td>
+            </tr>
+            <!-- Chuyên Ngành -->
+            <tr>
+                <td>Chuyên ngành:</td>
+                <td>
+                    <select id="major" onchange="Select()">
+                        <option value="">--Chọn--</option>
+                        <option value="HeThong">Hệ thống</option>
+                        <option value="PhanMem">Phần mềm</option>
+                        <option value="MangMayTinh">Mạng máy tính</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Sở thích:</td>
+                <td>
+                    <span id="content"></span>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <input type="submit" onclick="return Check()" value="Đăng ký" id="submit">
+                </td>
+                <td>
+                    <span id="notice_submit">Bạn phải nhập lại cho đúng</span>
+                </td>
+            </tr>
+        </table>
+    </form>
+    <script src="~/Scripts/BT1.js"></script>
+</body>
+</html>
+
